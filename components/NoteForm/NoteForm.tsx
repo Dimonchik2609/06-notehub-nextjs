@@ -38,7 +38,7 @@ export default function NoteForm({ onCancel }: NoteFormProps) {
       toast.success("The note was created successfully!");
     },
     onError: (error) => {
-      console.error("Ошибка создания заметки:", error);
+      console.error("Помилка створення нотатки:", error);
       toast.error(
         "An error occurred while creating a note. No note was created!"
       );

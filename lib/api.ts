@@ -1,11 +1,15 @@
 import axios from 'axios';
-const apiKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 import type Note from '../types/note';
+
+// Токен з .env.local
+const apiKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 
 export interface NoteHttpResp {
   notes: Note[];
   totalPages: number;
 }
+
+// Отримати список нотаток
 export async function fetchNotes(
   search: string,
   page: number = 1,
@@ -14,11 +18,7 @@ export async function fetchNotes(
   const { data } = await axios.get<NoteHttpResp>(
     'https://notehub-public.goit.study/api/notes',
     {
-      params: {
-        search,
-        page,
-        perPage,
-      },
+      params: { search, page, perPage },
       headers: {
         Authorization: `Bearer ${apiKey}`,
       },
@@ -26,12 +26,16 @@ export async function fetchNotes(
   );
   return data;
 }
+
+// Типи для створення нотатки
 export interface NoteTag {
   title: string;
   content: string;
   tag: TagType;
 }
 export type TagType = 'Todo' | 'Work' | 'Shopping' | 'Personal' | 'Meeting';
+
+// Створити нову нотатку
 export const createNote = async (noteData: NoteTag): Promise<Note> => {
   const { data } = await axios.post<Note>(
     'https://notehub-public.goit.study/api/notes',
@@ -44,6 +48,8 @@ export const createNote = async (noteData: NoteTag): Promise<Note> => {
   );
   return data;
 };
+
+// Видалити нотатку
 export const deleteNote = async (NoteId: string): Promise<Note> => {
   const { data } = await axios.delete<Note>(
     `https://notehub-public.goit.study/api/notes/${NoteId}`,
@@ -55,6 +61,8 @@ export const deleteNote = async (NoteId: string): Promise<Note> => {
   );
   return data;
 };
+
+// Отримати нотатку за ID
 export const fetchNoteById = async (NoteId: string): Promise<Note> => {
   const { data } = await axios.get<Note>(
     `https://notehub-public.goit.study/api/notes/${NoteId}`,

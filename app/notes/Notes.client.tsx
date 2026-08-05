@@ -1,26 +1,21 @@
-'use client';
+"use client";
 
-import css from './Notes.module.css';
-import Modal from '../../components/Modal/Modal';
-import SearchBox from '../../components/SearchBox/SearchBox';
-import { useState } from 'react';
-import NoteList from '../../components/NoteList/NoteList';
-import { useQuery, keepPreviousData } from '@tanstack/react-query';
-import { fetchNotes } from '../../lib/api';
-import NoteForm from '../../components/NoteForm/NoteForm';
-import { useDebounce } from 'use-debounce';
-import Pagination from '../../components/Pagination/Pagination';
-import { Toaster } from 'react-hot-toast';
-import Loading from '../loading';
-import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
-import { NoteHttpResp } from '../../lib/api';
+import css from "./Notes.module.css";
+import Modal from "../../components/Modal/Modal";
+import SearchBox from "../../components/SearchBox/SearchBox";
+import { useState } from "react";
+import NoteList from "../../components/NoteList/NoteList";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { fetchNotes } from "../../lib/api";
+import NoteForm from "../../components/NoteForm/NoteForm";
+import { useDebounce } from "use-debounce";
+import Pagination from "../../components/Pagination/Pagination";
+import { Toaster } from "react-hot-toast";
+import Loading from "../loading";
+import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
 
-interface DataProps {
-  initialData: NoteHttpResp;
-}
-
-export default function NotesClient({ initialData }: DataProps) {
-  const [search, setSearch] = useState('');
+export default function NotesClient() {
+  const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [debouncedSearch] = useDebounce(search, 500);
   const [currentPage, setCurrentPage] = useState(1);
@@ -33,12 +28,11 @@ export default function NotesClient({ initialData }: DataProps) {
   };
 
   const { data, isLoading, isError, isSuccess } = useQuery({
-    queryKey: ['notes', debouncedSearch, currentPage, itemsPerPage],
+    queryKey: ["notes", debouncedSearch, currentPage, itemsPerPage],
     queryFn: () => fetchNotes(debouncedSearch, currentPage, itemsPerPage),
     placeholderData: keepPreviousData,
-    initialData: initialData,
-    //  initialDataUpdatedAt: Date.now(),
   });
+
   const handlePageClick = (selectedItem: { selected: number }) => {
     setCurrentPage(selectedItem.selected + 1);
   };
@@ -47,6 +41,7 @@ export default function NotesClient({ initialData }: DataProps) {
     setSearch(value);
     setCurrentPage(1);
   };
+
   const notesToDisplay = data?.notes || [];
   const totalPages = data?.totalPages || 0;
 
