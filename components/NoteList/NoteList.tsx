@@ -19,7 +19,7 @@ export default function NoteList({ notes }: NoteListProps) {
       toast.success("Note successfully deleted!");
     },
     onError: (error) => {
-      console.error("Ошибка удаленияВашуМашу:", error);
+      console.error("Помилка видалення:", error);
       toast.error(
         "An error occurred while deleting a note. The note was not deleted!"
       );
