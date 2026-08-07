@@ -14,23 +14,16 @@ import { Toaster } from "react-hot-toast";
 import Loading from "../loading";
 import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
 
-// Оголошуємо пропи, які приходять із page.tsx
-interface NotesClientProps {
-  initialPage: number;
-  initialText: string;
-}
-
-export default function NotesClient({ initialPage, initialText }: NotesClientProps) {
-  const [search, setSearch] = useState(initialText);
+export default function NotesClient() {
+  const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [debouncedSearch] = useDebounce(search, 500);
-  const [currentPage, setCurrentPage] = useState(initialPage);
+  const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
 
   const openModalWindow = () => setShowModal(true);
   const closeModalWindow = () => {
     setShowModal(false);
-    setCurrentPage(initialPage);
   };
 
   const { data, isLoading, isError, isSuccess } = useQuery({
@@ -45,7 +38,7 @@ export default function NotesClient({ initialPage, initialText }: NotesClientPro
 
   const handleInputChange = (value: string) => {
     setSearch(value);
-    setCurrentPage(initialPage);
+    setCurrentPage(1); // скидаємо на першу сторінку при зміні пошуку
   };
 
   const notesToDisplay = data?.notes || [];

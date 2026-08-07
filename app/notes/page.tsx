@@ -1,26 +1,26 @@
-import { fetchNotes } from '@/lib/api';
+import { fetchNotes } from "@/lib/api";
 import {
   QueryClient,
   HydrationBoundary,
   dehydrate,
-} from '@tanstack/react-query';
-import NotesClient from './Notes.client';
+} from "@tanstack/react-query";
+import NotesClient from "./Notes.client";
 
 export default async function Page() {
   const queryClient = new QueryClient();
 
-  // Підвантажуємо дані нотаток на сервері
+  const search = "";
+  const page = 1;
+  const itemsPerPage = 12;
+
   await queryClient.prefetchQuery({
-    queryKey: ['notes', '', 1], // search="", page=1
-    queryFn: ({ queryKey }) => {
-      const [, search, page] = queryKey;
-      return fetchNotes(String(search), Number(page));
-    },
+    queryKey: ["notes", search, page, itemsPerPage],
+    queryFn: () => fetchNotes(search, page, itemsPerPage),
   });
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NotesClient initialPage={1} initialText="" />
+      <NotesClient />
     </HydrationBoundary>
   );
 }
