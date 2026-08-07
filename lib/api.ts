@@ -1,5 +1,6 @@
 import axios from 'axios';
-import type Note from '../types/note';
+import { Note } from '@/types/note';
+
 
 // Токен з .env.local
 const apiKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
